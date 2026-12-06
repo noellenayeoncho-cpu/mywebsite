@@ -1,0 +1,121 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #eee9df;
+    font-family: Georgia, serif;
+}
+
+h1 {
+    margin-bottom: 35px;
+    color: #594638;
+}
+
+.book {
+    position: relative;
+    width: 320px;
+    height: 440px;
+    perspective: 2000px;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.9s ease;
+    cursor: pointer;
+}
+
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 35px;
+    backface-visibility: hidden;
+    border: 1px solid #d5c9b7;
+    background: #fffdf7;
+    box-shadow: inset 8px 0 12px rgba(0,0,0,0.04);
+}
+
+.front {
+    z-index: 2;
+}
+
+.back {
+    transform: rotateY(180deg);
+    background: #faf6ed;
+}
+
+.cover {
+    background: #a8b99a;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cover h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.cover p {
+    font-style: italic;
+}
+
+.page h2 {
+    margin-bottom: 20px;
+    color: #594638;
+}
+
+.page p {
+    line-height: 1.8;
+    color: #594638;
+}
+
+.number {
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    background: #829779;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #657b5c;
+}
